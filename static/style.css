@@ -1,0 +1,379 @@
+
+/* ==============================
+   4AOTR - DESIGN GENERAL
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fc;
+    color: #25344a;
+}
+
+/* EN-TETE */
+
+header {
+    background: linear-gradient(120deg, #102d50, #17649a);
+    color: white;
+    padding: 24px 7%;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    color: #69d2ff;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin-top: 8px;
+    color: #dceeff;
+}
+
+/* CONTENU PRINCIPAL */
+
+main {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+/* ACCUEIL */
+
+.welcome {
+    background: linear-gradient(120deg, #17649a, #32a6d5);
+    color: white;
+    padding: 45px;
+    border-radius: 18px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 25px #17649a25;
+}
+
+.welcome h1 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.welcome p {
+    line-height: 1.8;
+}
+
+.algorithms {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.algorithms span {
+    background: white;
+    color: #17649a;
+    padding: 12px 23px;
+    border-radius: 9px;
+    font-weight: bold;
+    box-shadow: 0 3px 10px #12345620;
+}
+
+/* PANNEAUX */
+
+.panel {
+    background: white;
+    padding: 28px;
+    margin-bottom: 28px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px #183b5a12;
+    border: 1px solid #e8eef5;
+}
+
+h2 {
+    color: #174d78;
+    margin-bottom: 20px;
+}
+
+.panel > p {
+    margin-bottom: 15px;
+    line-height: 1.7;
+}
+
+/* TABLEAU */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th, td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #e4eaf0;
+}
+
+th {
+    background: #eaf4fc;
+    color: #174d78;
+}
+
+td input {
+    width: 100%;
+    min-width: 65px;
+    padding: 10px;
+    border: 1px solid #ccd8e3;
+    border-radius: 7px;
+    outline: none;
+}
+
+td input:focus {
+    border-color: #238ac5;
+    box-shadow: 0 0 0 3px #238ac520;
+}
+
+/* BOUTONS */
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.primary {
+    background: #1878b5;
+    color: white;
+    margin-top: 20px;
+}
+
+.secondary {
+    background: #e4f2fa;
+    color: #155b86;
+}
+
+.delete {
+    background: #ffe8e8;
+    color: #b12b2b;
+}
+
+/* HORIZON */
+
+.horizon {
+    margin-top: 22px;
+}
+
+.horizon input {
+    padding: 10px;
+    width: 90px;
+    margin-left: 10px;
+    border: 1px solid #ccd8e3;
+    border-radius: 7px;
+}
+
+/* RESULTATS */
+
+.comparison {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 22px 0;
+}
+
+.result-card {
+    padding: 20px;
+    background: #f0f6fb;
+    border-radius: 12px;
+    border: 1px solid #e0ebf5;
+    overflow-wrap: anywhere;
+    transition: 0.2s;
+}
+
+.result-card:hover {
+    transform: translateY(-3px);
+}
+
+.result-card h3 {
+    color: #1878b5;
+    margin-bottom: 12px;
+}
+
+.result-card p {
+    margin-top: 10px;
+}
+
+/* ONGLETS */
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 22px 0;
+}
+
+.tabs button {
+    background: #e4edf5;
+    color: #194d77;
+}
+
+.tabs button.active {
+    background: #1878b5;
+    color: white;
+}
+
+/* DIAGRAMME DE GANTT */
+
+.timeline {
+    display: flex;
+    width: 100%;
+    height: 70px;
+    border: 1px solid #cbd8e4;
+    border-radius: 9px;
+    overflow: hidden;
+    background: #f0f2f5;
+}
+
+.segment {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #258ac2;
+    color: white;
+    border-right: 1px solid white;
+    font-size: 12px;
+    font-weight: bold;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.segment.idle {
+    background: #aab4bf;
+}
+
+.time-labels {
+    position: relative;
+    height: 30px;
+    margin-top: 8px;
+}
+
+.time-labels span {
+    position: absolute;
+    transform: translateX(-50%);
+    font-size: 11px;
+}
+
+/* ANALYSE */
+
+#details {
+    margin-top: 25px;
+    padding: 22px;
+    background: #f5f8fb;
+    border-radius: 12px;
+}
+
+#details h3 {
+    margin-bottom: 15px;
+    color: #174d78;
+}
+
+#details p {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.good {
+    color: #14844b;
+    font-weight: bold;
+}
+
+.bad, .error {
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+/* AFFICHAGE */
+
+.hidden {
+    display: none;
+}
+
+/* PIED DE PAGE */
+
+footer {
+    text-align: center;
+    padding: 28px;
+    background: #102d50;
+    color: white;
+    line-height: 1.8;
+}
+
+/* VERSION MOBILE */
+
+@media (max-width: 750px) {
+    .comparison {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .welcome {
+        padding: 28px;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 450px) {
+    .comparison {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 22px;
+    }
+}
+/* Légende des couleurs du diagramme de Gantt */
+.legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 25px;
+    padding: 15px;
+    background: #f4f7fc;
+    border-radius: 10px;
+}
+
+.legende-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+}
+
+.legende-couleur {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    display: inline-block;
+}

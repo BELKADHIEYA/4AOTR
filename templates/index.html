@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>4AOTR | Systèmes temps réel</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">4AOTR</div>
+        <p>Simulateur des systèmes temps réel</p>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <h1>Bienvenue sur 4AOTR</h1>
+            <p>
+                Simulez et comparez les algorithmes
+                d'ordonnancement temps réel.
+            </p>
+            <div class="algorithms">
+                <span>RM</span>
+                <span>DM</span>
+                <span>EDF</span>
+                <span>LLF</span>
+            </div>
+        </section>
+
+        <section class="panel">
+
+            <h2>1. Configuration des tâches</h2>
+
+            <p>
+                Entrez les caractéristiques de vos tâches périodiques.
+            </p>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Exécution (C)</th>
+                            <th>Période (T)</th>
+                            <th>Deadline (D)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tableTaches"></tbody>
+
+                </table>
+
+            </div>
+
+            <button id="ajouter" class="secondary">
+                + Ajouter une tâche
+            </button>
+
+            <div class="horizon">
+                <label for="horizon">
+                    Horizon de simulation :
+                </label>
+
+                <input
+                    type="number"
+                    id="horizon"
+                    value="30"
+                    min="1"
+                    max="500">
+            </div>
+
+            <button id="simuler" class="primary">
+                Lancer les 4 simulations
+            </button>
+
+            <p id="erreur" class="error"></p>
+
+        </section>
+
+        <section id="resultats" class="panel hidden">
+
+            <h2>2. Comparaison des algorithmes</h2>
+
+            <div id="comparaison" class="comparison"></div>
+
+            <h2>3. Diagrammes de Gantt</h2>
+
+            <p>
+                Sélectionnez un algorithme pour afficher son ordonnancement.
+            </p>
+
+            <div class="tabs">
+                <button data-algo="RM">RM</button>
+                <button data-algo="DM">DM</button>
+                <button data-algo="EDF">EDF</button>
+                <button data-algo="LLF">LLF</button>
+            </div>
+
+            <div id="gantt"></div>
+
+            <div id="details"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>4AOTR © 2026</p>
+        <p>Simulation et analyse des systèmes temps réel</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
