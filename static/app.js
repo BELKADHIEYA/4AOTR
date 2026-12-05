@@ -1,9 +1,10 @@
- 
+ let donneesResultats = null;
+ let donneesTaches = [];
 const table = document.getElementById("tableTaches");
 const boutonAjouter = document.getElementById("ajouter");
 const boutonSimuler = document.getElementById("simuler");
 
-let donneesResultats = null;
+
 // Couleur attribuée à chaque tâche
 const couleursTaches = [
     "#3498DB", // Bleu
@@ -158,6 +159,7 @@ boutonSimuler.addEventListener("click", async () => {
         }
 
         donneesResultats = data.resultats;
+        donneesTaches = taches;
 
         section.classList.remove("hidden");
 
@@ -219,6 +221,83 @@ function afficherComparaison() {
     }
 }
 
+// Afficher un diagramme individuel pour chaque tâche
+function afficherDiagrammesIndividuels(algo) {
+
+    const resultat = donneesResultats[algo];
+    const conteneur = document.getElementById("gantt-individuels");
+
+    conteneur.innerHTML = "";
+
+    const horizon = resultat.horizon;
+
+    donneesTaches.forEach(task => {
+
+        // Créer une ligne pour la tâche
+        const ligne = document.createElement("div");
+        ligne.className = "individual-row";
+
+        // Nom et couleur de la tâche
+        const etiquette = document.createElement("div");
+        etiquette.className = "individual-task-label";
+
+        const couleur = document.createElement("span");
+        couleur.className = "individual-task-color";
+        couleur.style.backgroundColor = obtenirCouleur(task.nom);
+
+        const nom = document.createElement("span");
+        nom.textContent = task.nom;
+
+        etiquette.append(couleur, nom);
+
+        // Créer la ligne du diagramme
+        const timeline = document.createElement("div");
+        timeline.className = "individual-timeline";
+
+        // Une case par unité de temps
+        const execution = Array(horizon).fill(false);
+
+        // Repérer les périodes pendant lesquelles la tâche s'exécute
+        resultat.gantt.forEach(segment => {
+
+            if (segment.tache === task.nom) {
+
+                for (
+                    let t = Math.max(0, segment.debut);
+                    t < Math.min(horizon, segment.fin);
+                    t++
+                ) {
+                    execution[t] = true;
+                }
+            }
+        });
+
+        // Afficher les cases
+        execution.forEach((active, t) => {
+
+            const caseTemps = document.createElement("div");
+
+            caseTemps.className = "individual-slot";
+
+            if (active) {
+                caseTemps.classList.add("active");
+                caseTemps.style.backgroundColor =
+                    obtenirCouleur(task.nom);
+
+                caseTemps.title =
+                    task.nom + " : " + t + " à " + (t + 1);
+            } else {
+                caseTemps.title = "Inactivité : " + t;
+            }
+
+            timeline.appendChild(caseTemps);
+        });
+
+        ligne.append(etiquette, timeline);
+        conteneur.appendChild(ligne);
+    });
+}
+
 // Afficher le diagramme de Gantt
 
 
@@ -233,6 +312,7 @@ function afficherGantt(algo) {
     });
 
     conteneur.innerHTML = "";
+    afficherDiagrammesIndividuels(algo);
 
     const titre = document.createElement("h3");
     titre.textContent = "Ordonnancement " + algo;
